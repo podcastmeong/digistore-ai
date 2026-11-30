@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pemilik.html
+
+Sitemap: https://toko.digipus-ai.my.id/sitemap.xml
