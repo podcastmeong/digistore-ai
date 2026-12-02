@@ -5,3 +5,7 @@
   Cache-Control: no-cache, must-revalidate
 /
   Cache-Control: no-cache, must-revalidate
+# Hardening (audit keamanan 2 Des 2026 — tidak mengubah tampilan/perilaku):
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
