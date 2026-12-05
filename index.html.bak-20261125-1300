@@ -1600,7 +1600,7 @@ if(orderForm)orderForm.addEventListener('submit',function(e){
     'Catatan':($('#orderNotes')||{}).value||'',
     'APK':(function(){var r=$('#orderApkRow');if(!r||r.style.display==='none')return 'Tidak ada';return (($('#orderApk')||{}).checked?'Ya (+$25)':'Tidak');})()
   };
-  fetch('https://meong.app.n8n.cloud/webhook/pesanan-digicat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  fetch('https://n8n.digicat.my.id/webhook/pesanan-digicat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
     .then(function(r){return r.json()})
     .then(function(d){
       if(btn){btn.disabled=false;btn.textContent=T('Kirim Pesanan','Send Order');}
