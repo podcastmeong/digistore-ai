@@ -1674,7 +1674,9 @@ if(orderForm)orderForm.addEventListener('submit',function(e){
     'Catatan':($('#orderNotes')||{}).value||'',
     'APK':(function(){var r=$('#orderApkRow');if(!r||r.style.display==='none')return 'Tidak ada';return (($('#orderApk')||{}).checked?T('Ya (+Rp400.000)','Ya (+$22)'):'Tidak');})()
   };
-  fetch('https://n8n.digicat.my.id/webhook/pesanan-digicat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  var ctrl=null;
+  try{ctrl=new AbortController();setTimeout(function(){try{ctrl.abort();}catch(e){}},15000);}catch(e){}
+  fetch('https://n8n.digicat.my.id/webhook/pesanan-digicat',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json()})
     .then(function(d){
       if(btn){btn.disabled=false;btn.textContent=T('Kirim Pesanan','Send Order');}
